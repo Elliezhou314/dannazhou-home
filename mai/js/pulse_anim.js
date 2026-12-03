@@ -210,5 +210,5 @@
     };
   }
 
-  App.anim = { mount: mount, BREATH_SEC: BREATH_SEC, _signalAt: signalAt, _schedule: schedule };
+  App.anim = { mount: mount, lengthBar: lengthBar, BREATH_SEC: BREATH_SEC, _signalAt: signalAt, _schedule: schedule };
 })();

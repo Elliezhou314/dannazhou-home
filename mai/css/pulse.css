@@ -47,3 +47,22 @@
 .simlist li { margin: 8px 0; }
 .simlist .chip { margin-right: 6px; }
 .simlist .muted { margin-left: 4px; white-space: nowrap; }
+
+/* 静态示意图与两脉对比 */
+.pfig { width: 100%; height: auto; display: block; }
+.pfig .wave { fill: none; stroke: var(--accent); stroke-linejoin: round; stroke-linecap: round; }
+.pfig .base { stroke: var(--line); stroke-dasharray: 3 4; }
+.pfig .tick { stroke: var(--line); }
+.pfig .lbl { font-size: 11px; fill: var(--muted); }
+.pfig .lbl.mid { text-anchor: middle; }
+.pfig.mini { margin: 2px 0 4px; }
+.cmp-link { margin-left: 6px; white-space: nowrap; }
+.cmp-pick { align-items: center; gap: 6px; flex-wrap: wrap; }
+.cmp-pick select { flex: 1; min-width: 0; font-size: 16px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
+.chip.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.cmp-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; margin: 10px 0; }
+.cmp-card h3 { margin: 0 0 4px; }
+.cmp-card h3 a { color: var(--accent); text-decoration: none; }
+.cmp-params { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; margin: 8px 0; }
+.cmp-params dt { color: var(--muted); }
+.cmp-params dd { margin: 0; }

@@ -84,7 +84,8 @@
           return h('li', {}, [
             h('a', { class: 'chip', href: '#/lib/' + q.id, text: q.simp + '脉' }),
             h('span', { class: 'classic', lang: 'zh-Hant', text: '「' + x.quote + '」' }),
-            h('span', { class: 'small muted', text: '——' + src.simp + '脉·' + x.title })
+            h('span', { class: 'small muted', text: '——' + src.simp + '脉·' + x.title }),
+            h('a', { class: 'cmp-link small', href: '#/compare/' + p.id + '/' + q.id, text: '对比图' })
           ]);
         })),
         h('p', { class: 'small muted', text: '相似脉只列原书相类诗里点到的，辨别句照录原文。' })

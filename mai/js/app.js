@@ -1,4 +1,4 @@
-/* 入口：按地址栏 # 后面的路径切换页面。 #/intro  #/lib  #/lib/p01  #/timer  #/practice  #/practice/rate
+/* 入口：按地址栏 # 后面的路径切换页面。 #/intro  #/lib  #/compare/p01/p15  #/lib/p01  #/timer  #/practice  #/practice/rate
    #/journal  #/journal/2026-12-03  #/journal/history  #/backup */
 (function () {
   'use strict';
@@ -10,6 +10,7 @@
     var name = parts[0] || 'lib';
     var id = parts[1] ? decodeURIComponent(parts[1]) : null;
     if (name === 'lib' && id) return { view: 'pulse', tab: 'lib', params: { id: id } };
+    if (name === 'compare') return { view: 'compare', tab: 'lib', params: { a: id, b: parts[2] || null } };
     if (!App.views[name]) return { view: 'lib', tab: 'lib', params: {} };
     return { view: name, tab: name, params: { id: id } };
   }
