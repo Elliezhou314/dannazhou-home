@@ -33,6 +33,7 @@
 | `robots.txt` / `sitemap.xml` | 给搜索引擎的收录说明；页面有实质改动时更新 `sitemap.xml` 的 `lastmod` |
 | `404.html` | 访问不存在的地址时显示 |
 | `.nojekyll` | 让 GitHub Pages 原样发布文件 |
+| `mai/` | 脉诊自学手机网页（生成物，见下文「脉诊自学」） |
 
 ## 经营平台作品页（`demo/platform/`）
 
@@ -98,6 +99,13 @@ python -X utf8 tools/rec_loop.py --scene drawing --work <临时目录>
 
   默认直接写进本仓库的 `demo/industry-map/media/`；日志 `<临时目录>/<场景名>/record-log.txt` 里有相邻帧像素差、首尾接缝差值、操作前后画面上的读数和页面报错数，`sample-5.png` 是抽出的 5 帧。录完要抽帧看一遍，确认没有空白、报错提示和真实名称。
 - **改说明文字**：直接改 `demo/industry-map/index.html`，改完重新生成字体（见下）。
+
+## 脉诊自学（`mai/`）
+
+线上地址 https://www.dannazhou.com/mai/ ，是周丹娜自己用的手机网页工具（中医脉诊学习，古籍原文＋示意动画＋计时＋记录），**主页和 sitemap 都不链过来**，页面带 `noindex`。
+
+- `mai/` 是生成物，**不要在这里手改**。源项目在 `E:\Claude工作区\中医自学`（独立 git 仓库），改完在那边跑 `python tools/publish_site.py`，它会整目录覆盖 `mai/`（删掉多余旧文件、给离线缓存换版本号），然后回到本仓库提交 `mai/` 并推送。
+- 记录存在手机浏览器的 localStorage（键名前缀 `tcm-pulse.v1.`），和本域名下其他页面互不干扰；离线缓存的作用范围只在 `/mai/`。
 
 ## 域名
 

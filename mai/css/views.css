@@ -1,0 +1,76 @@
+/* 各页面的版式：卡片列表、计时、练习、记录、备份。 */
+.intro p { margin-bottom: 4px; }
+
+.group { scroll-margin-top: 90px; }
+.pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pcard {
+  display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 10px 12px; text-decoration: none; color: var(--text);
+}
+.pcard-name { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+.pcard-name .trad, .phead .trad { font-size: 0.9rem; color: var(--muted); font-weight: 400; margin-left: 6px; }
+.pcard-plain { font-size: 0.85rem; line-height: 1.45; min-height: 2.9em; }
+
+/* 计时 */
+.timer-box { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.countdown { font-size: 4.5rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--muted); }
+.countdown.running { color: var(--accent); }
+.result { margin: 8px 0; }
+.res-line { font-size: 1.15rem; }
+.res-line b { font-size: 1.6rem; color: var(--accent); }
+
+.rule {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px 14px; margin: 14px 0;
+}
+.quotes { padding-left: 1.1rem; margin: 4px 0; }
+.quotes li { margin: 4px 0; }
+.quotes li.missing { color: var(--warn); }
+.classic { font-family: "Songti TC", "Songti SC", "Noto Serif CJK TC", "PMingLiU", "SimSun", serif; }
+
+/* 练习 */
+.task {
+  display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px 14px; margin: 10px 0; text-decoration: none; color: var(--text);
+}
+.task-title { font-weight: 700; color: var(--accent); }
+.steps { padding-left: 1.2rem; margin: 6px 0; }
+ul.caution { padding-left: 1.8rem; }
+.group-box { border: 1px solid var(--line); border-radius: var(--radius); margin: 10px 0; padding: 4px 12px 8px; background: var(--card); }
+.group-box legend { font-weight: 700; padding: 0 4px; }
+.hist { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; margin: 10px 0; background: var(--card); }
+.hist-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--muted); }
+.side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 6px; }
+.side .book { border-left: 1px dashed var(--line); padding-left: 10px; font-size: 0.85rem; }
+.side .book .quotes { padding-left: 0.9rem; }
+.gsum { margin-bottom: 6px; }
+.gname { font-weight: 700; font-size: 0.9rem; }
+
+/* 记录 */
+.field.inline { display: flex; align-items: center; gap: 8px; }
+.field.inline .lbl { margin: 0; white-space: nowrap; }
+.chart-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; margin: 10px 0; }
+.jchart { width: 100%; height: auto; display: block; }
+.jchart .ax { font-size: 10px; fill: var(--muted); }
+.jchart .grid { stroke: var(--line); stroke-width: 1; }
+.jchart .pt { fill: var(--accent); }
+.jchart .ln { fill: none; stroke: var(--accent); stroke-width: 2; }
+.jitem {
+  display: block; text-decoration: none; color: var(--text); background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; margin: 8px 0;
+}
+.jdate { font-weight: 700; color: var(--accent); }
+
+/* 备份 */
+input[type=file] { width: 100%; padding: 8px 0; font-size: 0.95rem; }
+
+/* 入门 */
+.isec { scroll-margin-top: 90px; }
+.isec h3 { margin: 0 0 6px; color: var(--accent); }
+.iitem { padding: 8px 0; border-top: 1px dashed var(--line); }
+.isec h3 + .iitem { border-top: 0; }
+.iterm { font-weight: 700; }
+.iplain { margin: 2px 0 4px; }
+.irefs { font-size: 0.9rem; }
+.irefs .badge { margin-left: 4px; }
+.iitem.own { font-size: 0.92rem; }

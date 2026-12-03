@@ -1,0 +1,91 @@
+// 自动生成：tools/build_data.py。不要手改；改口径后重跑生成。
+window.PULSE_DB.pulses.push({
+ "id": "p25",
+ "name": "促",
+ "simp": "促",
+ "heading": "促（陽）",
+ "group": "數",
+ "source": "《瀕湖脈學》（明·李時珍，1564）",
+ "plain": "来去快，时不时停一下又接着跳。",
+ "feel": {
+  "text": "促脈，來去數，時一止復來（《脈經》）。如蹶之趣，徐疾不常（黎氏）。",
+  "note": "",
+  "status": "已校",
+  "diffs": []
+ },
+ "poems": [
+  {
+   "text": "促脈數而時一止，此為陽極欲亡陰。三焦鬱火炎炎盛，進必無生退可生。",
+   "note": "",
+   "status": "待核",
+   "diffs": [
+    {
+     "kind": "用字",
+     "text": "維基文庫本：底本「三焦〔鬱〕」，此本作「三焦〔郁〕」"
+    }
+   ],
+   "title": "體狀詩"
+  },
+  {
+   "text": "見代脈。",
+   "note": "",
+   "status": "已校",
+   "diffs": [],
+   "title": "相類詩"
+  },
+  {
+   "text": "促脈惟將火病醫，其因有五細推之。時時喘咳皆痰積，或發狂斑與毒疽。",
+   "note": "",
+   "status": "待核",
+   "diffs": [
+    {
+     "kind": "用字",
+     "text": "四庫本（漢籍リポジトリ）：底本「時喘〔咳〕」，此本作「時喘〔欬〕」"
+    }
+   ],
+   "title": "主病詩"
+  }
+ ],
+ "zhubing": {
+  "text": "促主陽盛之病。促、結之因，皆有氣、血、痰、飲、食五者之別。一有留滯，則脈必見止也。",
+  "note": "",
+  "status": "已校",
+  "diffs": []
+ },
+ "anim": {
+  "levels": [
+   0.5,
+   0.7,
+   0.6
+  ],
+  "zhi": 6,
+  "shape": "normal",
+  "width": 0.5,
+  "rhythm": "stop-irregular",
+  "length": "normal",
+  "basis": [
+   "來去數",
+   "時一止復來"
+  ]
+ },
+ "notes": [],
+ "caution": true,
+ "similar": [
+  "結",
+  "代"
+ ],
+ "similarQuotes": [
+  {
+   "name": "結",
+   "src": "代",
+   "title": "相類詩",
+   "quote": "促、結之止無常數"
+  },
+  {
+   "name": "代",
+   "src": "代",
+   "title": "相類詩",
+   "quote": "代脈之止有常數"
+  }
+ ]
+});

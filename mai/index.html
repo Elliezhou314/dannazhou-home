@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a4b2a">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="脉诊自学">
+<title>脉诊自学</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/views.css">
+<link rel="stylesheet" href="css/pulse.css">
+</head>
+<body>
+<header class="top">
+  <h1 class="top-title">脉诊自学</h1>
+  <p class="notice" id="notice">自测记录仅供学习，身体不适请就医。</p>
+  <p class="notice2" id="notice2">古籍原文只供学习，不能用来诊断、判断预后或用药。</p>
+</header>
+
+<main id="view" class="view" aria-live="polite"></main>
+
+<nav class="tabs" aria-label="主菜单">
+  <a href="#/intro" data-tab="intro">入门</a>
+  <a href="#/lib" data-tab="lib">脉象</a>
+  <a href="#/timer" data-tab="timer">计时</a>
+  <a href="#/practice" data-tab="practice">练习</a>
+  <a href="#/journal" data-tab="journal">记录</a>
+  <a href="#/backup" data-tab="backup">备份</a>
+</nav>
+
+<div id="flash" class="flash" aria-hidden="true"></div>
+
+<!-- 内容库（数据，与代码分开） -->
+<script src="data/pulses/index.js"></script>
+<script src="data/pulses/p01.js"></script>
+<script src="data/pulses/p02.js"></script>
+<script src="data/pulses/p03.js"></script>
+<script src="data/pulses/p04.js"></script>
+<script src="data/pulses/p05.js"></script>
+<script src="data/pulses/p06.js"></script>
+<script src="data/pulses/p07.js"></script>
+<script src="data/pulses/p08.js"></script>
+<script src="data/pulses/p09.js"></script>
+<script src="data/pulses/p10.js"></script>
+<script src="data/pulses/p11.js"></script>
+<script src="data/pulses/p12.js"></script>
+<script src="data/pulses/p13.js"></script>
+<script src="data/pulses/p14.js"></script>
+<script src="data/pulses/p15.js"></script>
+<script src="data/pulses/p16.js"></script>
+<script src="data/pulses/p17.js"></script>
+<script src="data/pulses/p18.js"></script>
+<script src="data/pulses/p19.js"></script>
+<script src="data/pulses/p20.js"></script>
+<script src="data/pulses/p21.js"></script>
+<script src="data/pulses/p22.js"></script>
+<script src="data/pulses/p23.js"></script>
+<script src="data/pulses/p24.js"></script>
+<script src="data/pulses/p25.js"></script>
+<script src="data/pulses/p26.js"></script>
+<script src="data/pulses/p27.js"></script>
+<script src="data/pulses/p28.js"></script>
+<script src="data/practice.js"></script>
+<script src="data/intro.js"></script>
+
+<!-- 代码 -->
+<script src="js/util.js"></script>
+<script src="js/store.js"></script>
+<script src="js/pulse_db.js"></script>
+<script src="js/pulse_anim.js"></script>
+<script src="js/view_library.js"></script>
+<script src="js/view_pulse.js"></script>
+<script src="js/view_intro.js"></script>
+<script src="js/signal.js"></script>
+<script src="js/view_timer.js"></script>
+<script src="js/view_practice.js"></script>
+<script src="js/journal_chart.js"></script>
+<script src="js/view_journal.js"></script>
+<script src="js/view_backup.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

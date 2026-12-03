@@ -1,0 +1,49 @@
+/* 单个脉象详情页：示意动画、原文段落、校对差异。 */
+.phead h2 { font-size: 1.6rem; color: var(--accent); }
+
+.anim { margin: 8px 0 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; position: relative; }
+.anim-tag {
+  display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--warn);
+  background: var(--warn-soft); border-radius: 6px; padding: 1px 8px; margin-bottom: 4px;
+}
+.pulse-canvas { width: 100%; height: 210px; display: block; }
+.anim figcaption { margin-top: 6px; }
+
+.lenwrap { margin-top: 6px; }
+.lenbar { display: flex; gap: 4px; }
+.lencell {
+  flex: 1; text-align: center; font-size: 0.8rem; border-radius: 6px; padding: 2px 0;
+  background: var(--line); color: var(--muted); opacity: 0.5;
+}
+.lencell.ext { flex: 0.5; }
+.lencell.lit { background: var(--accent-soft); color: var(--accent); opacity: 1; font-weight: 700; }
+.lencell.lit.half.cun { background: linear-gradient(90deg, var(--line) 50%, var(--accent-soft) 50%); }
+.lencell.lit.half.chi { background: linear-gradient(90deg, var(--accent-soft) 50%, var(--line) 50%); }
+.lencell.lit.dot { background: radial-gradient(circle, var(--accent) 0 6px, var(--line) 7px); color: transparent; }
+
+.plain, .orig, .similar, .source {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px 14px; margin: 12px 0;
+}
+.orig-head { display: flex; justify-content: space-between; align-items: center; }
+.orig .classic { font-size: 1.05rem; line-height: 1.9; letter-spacing: 0.02em; }
+.orig .note { font-size: 0.9rem; color: var(--muted); }
+.diffs { margin-top: 6px; font-size: 0.85rem; }
+.diffs summary { cursor: pointer; color: var(--warn); }
+.diffs ul { padding-left: 1rem; margin: 4px 0; }
+.diffs li { margin: 3px 0; word-break: break-all; }
+.diffs .kind { font-weight: 700; }
+.source p, .source li { word-break: break-all; }
+
+.risk-hint {
+  color: var(--warn); background: var(--warn-soft); border-radius: 8px;
+  padding: 4px 8px; margin: 4px 0 6px;
+}
+.caution {
+  color: var(--warn); background: var(--warn-soft); border: 1px solid var(--warn);
+  border-radius: var(--radius); padding: 8px 12px; margin: 8px 0; font-weight: 600;
+}
+.simlist { list-style: none; padding: 0; margin: 4px 0; }
+.simlist li { margin: 8px 0; }
+.simlist .chip { margin-right: 6px; }
+.simlist .muted { margin-left: 4px; white-space: nowrap; }
