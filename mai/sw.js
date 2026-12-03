@@ -1,5 +1,5 @@
 /* 离线缓存：用 http(s) 打开过一次后，断网也能用。只缓存本站文件，不发任何数据出去。 */
-var CACHE = 'tcm-pulse-738accd8c27f';  // 发布脚本会换成按文件内容算的版本号，手机据此更新
+var CACHE = 'tcm-pulse-b5031e8e6e35';  // 发布脚本会换成按文件内容算的版本号，手机据此更新
 var FILES = [
   './', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-512.png',
   'css/base.css', 'css/views.css', 'css/pulse.css',
