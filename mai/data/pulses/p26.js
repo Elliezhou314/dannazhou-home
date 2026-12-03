@@ -11,7 +11,8 @@ window.PULSE_DB.pulses.push({
   "text": "結脈，往來緩，時一止復來（《脈經》）。",
   "note": "",
   "status": "已校",
-  "diffs": []
+  "diffs": [],
+  "plain": "来去偏慢，时而停一下又接着跳。"
  },
  "poems": [
   {
@@ -19,14 +20,16 @@ window.PULSE_DB.pulses.push({
    "note": "",
    "status": "已校",
    "diffs": [],
-   "title": "體狀詩"
+   "title": "體狀詩",
+   "plain": "结脉慢，时而停一下，古人认为是阴寒偏盛、阳气要衰。浮的多是气滞，沉的多是积块；用发汗还是攻下，要看具体情况。"
   },
   {
    "text": "見代脈。",
    "note": "",
    "status": "已校",
    "diffs": [],
-   "title": "相類詩"
+   "title": "相類詩",
+   "plain": "见代脉。"
   },
   {
    "text": "結脈皆因氣血凝，老痰結滯苦沉吟。內生積聚外癰腫，疝瘕（假）為殃病屬陰。",

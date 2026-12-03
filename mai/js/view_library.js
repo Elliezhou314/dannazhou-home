@@ -10,7 +10,7 @@
       h('div', { class: 'pcard-name' }, [h('span', { text: p.simp }), trad]),
       App.figure.figure(p, { mini: true }),
       h('div', { class: 'pcard-plain', text: p.plain }),
-      App.db.hasPending(p) ? h('span', { class: 'badge warn', text: '有待核' }) : h('span', { class: 'badge ok', text: '已校' }),
+      App.db.hasPending(p) ? h('span', { class: 'badge warn', text: '版本有出入' }) : h('span', { class: 'badge ok', text: '版本一致' }),
       p.name === '疾' ? h('span', { class: 'badge', text: '出自《诊家正眼》' }) : null
     ]);
   }

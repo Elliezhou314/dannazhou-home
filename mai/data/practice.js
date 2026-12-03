@@ -1,6 +1,6 @@
 /* 对比练习的四个引导任务（数据）。
    book：书上的对照条目，quote 必须能在内容库对应脉、对应段落里原样找到（自查脚本会逐条核对）。
-   part 取值：feel（指感描述）或诗题（體狀詩 等）。 */
+   part 取值：feel（指感描述）或诗题（體狀詩 等）；plain 是引文的白话意思。 */
 window.PRACTICE_TASKS = [
   {
     id: 'rate',
@@ -16,14 +16,14 @@ window.PRACTICE_TASKS = [
         { k: 'feel', label: '感受', type: 'text' }] }
     ],
     book: [
-      { pulse: '數', part: '相類詩', quote: '數比平人多一至' },
-      { pulse: '遲', part: 'feel', quote: '一息三至' },
-      { pulse: '緩', part: 'feel', quote: '一息四至' },
-      { pulse: '緩', part: 'feel', quote: '應指和緩，往來甚勻' },
-      { pulse: '數', part: 'feel', quote: '一息六至' },
-      { pulse: '疾', part: 'feel', quote: '七至八至' }
+      { pulse: '數', part: '相類詩', quote: '數比平人多一至', plain: '比常人多跳一下' },
+      { pulse: '遲', part: 'feel', quote: '一息三至', plain: '一呼一吸跳三下' },
+      { pulse: '緩', part: 'feel', quote: '一息四至', plain: '一呼一吸跳四下' },
+      { pulse: '緩', part: 'feel', quote: '應指和緩，往來甚勻', plain: '指下平和，来去很均匀' },
+      { pulse: '數', part: 'feel', quote: '一息六至', plain: '一呼一吸跳六下' },
+      { pulse: '疾', part: 'feel', quote: '七至八至', plain: '一呼一吸跳七八下' }
     ],
-    bookNote: '数脉六至、比平人多一至，可推平人约五至；四至不等于就是缓脉。'
+    bookNote: '数脉跳六下、比常人多一下，可推出常人约跳五下；跳四下不等于就是缓脉。'
   },
   {
     id: 'activity',
@@ -41,8 +41,8 @@ window.PRACTICE_TASKS = [
         { k: 'feel', label: '感受', type: 'text' }] }
     ],
     book: [
-      { pulse: '緩', part: 'feel', quote: '一息四至' },
-      { pulse: '數', part: 'feel', quote: '一息六至' }
+      { pulse: '緩', part: 'feel', quote: '一息四至', plain: '一呼一吸跳四下' },
+      { pulse: '數', part: 'feel', quote: '一息六至', plain: '一呼一吸跳六下' }
     ],
     bookNote: '运动后变快是正常反应，不等于书上的数脉；书中没讲运动前后。'
   },
@@ -65,8 +65,8 @@ window.PRACTICE_TASKS = [
         { k: 'feel', label: '感受', type: 'text' }] }
     ],
     book: [
-      { pulse: '數', part: '體狀詩', quote: '惟有兒童作吉看' },
-      { pulse: '沉', part: '體狀詩', quote: '女子寸兮男子尺，四時如此號為平' }
+      { pulse: '數', part: '體狀詩', quote: '惟有兒童作吉看', plain: '只有小孩见到数脉算正常' },
+      { pulse: '沉', part: '體狀詩', quote: '女子寸兮男子尺，四時如此號為平', plain: '女子寸部、男子尺部偏沉，四季都算正常' }
     ],
     bookNote: '胖瘦和运动习惯，这几条书里没讲，只记你的观察。'
   },
@@ -87,12 +87,12 @@ window.PRACTICE_TASKS = [
         { k: 'feel', label: '感受', type: 'text' }] }
     ],
     book: [
-      { pulse: '浮', part: 'feel', quote: '舉之有餘，按之不足' },
-      { pulse: '沉', part: 'feel', quote: '重手按至筋骨乃得' },
-      { pulse: '濡', part: 'feel', quote: '輕手相得，按之無有' },
-      { pulse: '弱', part: 'feel', quote: '按之乃得，舉手無有' },
-      { pulse: '芤', part: 'feel', quote: '按之中央空，兩邊實' },
-      { pulse: '伏', part: 'feel', quote: '重按著骨，指下裁動' }
+      { pulse: '浮', part: 'feel', quote: '舉之有餘，按之不足', plain: '轻按很足，重按反而不够' },
+      { pulse: '沉', part: 'feel', quote: '重手按至筋骨乃得', plain: '用力按到筋骨才摸得到' },
+      { pulse: '濡', part: 'feel', quote: '輕手相得，按之無有', plain: '轻手摸得到，一按就没了' },
+      { pulse: '弱', part: 'feel', quote: '按之乃得，舉手無有', plain: '按下去才有，手一抬就没' },
+      { pulse: '芤', part: 'feel', quote: '按之中央空，兩邊實', plain: '按下去中间空、两边有' },
+      { pulse: '伏', part: 'feel', quote: '重按著骨，指下裁動', plain: '重按到骨头，指下才隐约一动' }
     ],
     bookNote: '以上是书中讲按力轻重的条目，只作对照。'
   }

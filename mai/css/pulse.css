@@ -66,3 +66,10 @@
 .cmp-params { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; margin: 8px 0; }
 .cmp-params dt { color: var(--muted); }
 .cmp-params dd { margin: 0; }
+
+/* 白话在前、原文在后 */
+.orig-head h4 .ptitle { font-weight: 400; font-size: 0.8rem; color: var(--muted); margin-left: 6px; }
+.plainline { margin: 6px 0; line-height: 1.7; }
+.plabel { display: inline-block; font-size: 0.75rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-right: 6px; vertical-align: 2px; }
+.origbox { border-left: 3px solid var(--line); padding-left: 10px; margin: 6px 0; font-size: 0.92rem; color: var(--muted); }
+.origbox .classic { color: var(--text); opacity: 0.85; }

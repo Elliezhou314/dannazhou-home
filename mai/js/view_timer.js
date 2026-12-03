@@ -68,8 +68,8 @@
       breathIn.value = String(b);
       last = convert(n, b);
       result.appendChild(h('p', { class: 'res-line' }, [
-        h('b', { id: 'res-bpm', text: String(last.bpm) }), ' 次/分钟　·　一息约 ',
-        h('b', { id: 'res-zhi', text: String(last.zhi) }), ' 至（每分钟呼吸 ' + last.breaths + ' 次）'
+        h('b', { id: 'res-bpm', text: String(last.bpm) }), ' 次/分钟　·　一呼一吸约跳 ',
+        h('b', { id: 'res-zhi', text: String(last.zhi) }), ' 下（每分钟呼吸 ' + last.breaths + ' 次）'
       ]));
       result.appendChild(h('p', { class: 'small muted', text: '书上的对照见下方，只作对照，不作判断。' }));
       saveBtn.hidden = false;
@@ -95,26 +95,28 @@
     root.appendChild(h('section', { class: 'rule' }, [
       h('h4', { text: '折算口径' }),
       h('p', { text: '每分钟次数 = 30 秒次数 × 2。' }),
-      h('p', { text: '一息几至 = 每分钟次数 ÷ 每分钟呼吸次数，取到 0.5 至。' }),
-      h('p', { text: '不填呼吸次数时按每分钟 15 次（一息约 4 秒）的常用折算。' }),
+      h('p', { text: '一呼一吸跳几下（古书叫“一息几至”）= 每分钟次数 ÷ 每分钟呼吸次数，取到半下（0.5 至）。' }),
+      h('p', { text: '不填呼吸次数时，按每分钟呼吸 15 次、一呼一吸约 4 秒算。' }),
       h('p', { class: 'small muted', text: '一息长短因人而异，这只是粗略折算。' }),
       h('p', { class: 'small', id: 'timer-selfbreath' }, ['书上讲先调匀自己的呼吸再数，见', h('a', { href: '#/intro', text: '入门' }), '。'])
     ]));
 
-    var refs = [['數', '相類詩', '數比平人多一至'], ['遲', 'feel', '一息三至'], ['緩', 'feel', '一息四至'],
-      ['數', 'feel', '一息六至'], ['疾', 'feel', '七至八至']];
+    var refs = [['數', '相類詩', '數比平人多一至', '比常人多跳一下'], ['遲', 'feel', '一息三至', '一呼一吸跳三下'],
+      ['緩', 'feel', '一息四至', '一呼一吸跳四下'], ['數', 'feel', '一息六至', '一呼一吸跳六下'],
+      ['疾', 'feel', '七至八至', '一呼一吸跳七八下']];
     root.appendChild(h('section', { class: 'rule', id: 'timer-refs' }, [
-      h('h4', { text: '书上的至数' }),
+      h('h4', { text: '书上说一呼一吸跳几下' }),
       h('ul', { class: 'quotes' }, refs.map(function (r) {
         var q = App.db.findQuote(r[0], r[1], r[2]);
         var where = r[1] === 'feel' ? '' : '·' + r[1];
         return h('li', { class: q ? '' : 'missing' }, [
           h('a', { href: '#/lib/' + App.db.byName[r[0]].id, text: App.db.byName[r[0]].simp + '脉' + where }),
-          '：', h('span', { class: 'classic', lang: 'zh-Hant', text: q ? '「' + q.quote + '」' : '（引文未找到）' })
+          '：', h('span', { class: 'classic', lang: 'zh-Hant', text: q ? '「' + q.quote + '」' : '（引文未找到）' }),
+          r[3] ? h('span', { class: 'small muted', text: '（' + r[3] + '）' }) : null
         ]);
       })),
-      h('p', { class: 'small', id: 'timer-normal', text: '数脉六至、比平人多一至，可推书上的平人约一息五至。' }),
-      h('p', { class: 'small muted', text: '四至不等于就是缓脉，缓脉还要应指和缓、往来均匀。' })
+      h('p', { class: 'small', id: 'timer-normal', text: '数脉跳六下、比常人多一下，可以推出书上的常人约跳五下。' }),
+      h('p', { class: 'small muted', text: '跳四下不等于就是缓脉，缓脉还要摸着平和、来去均匀。' })
     ]));
 
     if (!App.signal.canVibrate()) {

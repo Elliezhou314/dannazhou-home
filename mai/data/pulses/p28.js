@@ -11,7 +11,8 @@ window.PULSE_DB.pulses.push({
   "text": "疾為急疾，數之至極；七至八至，脈流薄疾。",
   "note": "",
   "status": "已校",
-  "diffs": []
+  "diffs": [],
+  "plain": "疾就是急快，是数脉快到了极点；一呼一吸跳七八下，血脉流得急促。"
  },
  "poems": [],
  "zhubing": {

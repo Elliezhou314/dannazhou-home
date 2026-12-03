@@ -14,10 +14,11 @@
     return h('ul', { class: 'quotes' }, task.book.map(function (b) {
       var q = App.db.findQuote(b.pulse, b.part, b.quote);
       var p = App.db.byName[b.pulse];
-      var where = b.part === 'feel' ? '指感描述' : b.part;
+      var where = b.part === 'feel' ? '摸起来什么样' : b.part;
       return h('li', { class: q ? '' : 'missing' }, [
         h('a', { href: '#/lib/' + p.id, text: p.simp + '脉·' + where }),
-        '：', h('span', { class: 'classic', lang: 'zh-Hant', text: q ? '「' + b.quote + '」' : '（引文未找到）' })
+        '：', h('span', { class: 'classic', lang: 'zh-Hant', text: q ? '「' + b.quote + '」' : '（引文未找到）' }),
+        b.plain ? h('span', { class: 'small muted', text: '（' + b.plain + '）' }) : null
       ]);
     }));
   }

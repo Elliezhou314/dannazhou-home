@@ -11,7 +11,8 @@ window.PULSE_DB.pulses.push({
   "text": "革脈，弦而芤（仲景），如按鼓皮（丹溪）。",
   "note": "",
   "status": "已校",
-  "diffs": []
+  "diffs": [],
+  "plain": "既弦又芤（外面绷紧、中间空），像按在鼓皮上。"
  },
  "poems": [
   {
@@ -24,14 +25,16 @@ window.PULSE_DB.pulses.push({
      "text": "四庫本（漢籍リポジトリ）：底本「半產〔並〕」，此本作「半產〔并〕」"
     }
    ],
-   "title": "體狀主病詩"
+   "title": "體狀主病詩",
+   "plain": "革脉像按在鼓皮上，是芤和弦合在一起，古人认为主寒、主虚。女子见于流产、崩漏，男子见于营血虚或梦遗。"
   },
   {
    "text": "見芤、牢。",
    "note": "",
    "status": "已校",
    "diffs": [],
-   "title": "相類詩"
+   "title": "相類詩",
+   "plain": "见芤脉、牢脉两条。"
   }
  ],
  "zhubing": null,

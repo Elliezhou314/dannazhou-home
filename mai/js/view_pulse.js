@@ -10,21 +10,29 @@
   var HINT = '以下是古人对病证、预后、治法的归纳，照录供学习，不能拿来判断病情、怀孕、寿命或用药。';
   var CAUTION = '自己摸到停跳、不齐或过快过慢，请去医院检查，不要对照本页下结论。';
 
+  /* 段名换成白话说明（原诗题仍显示） */
+  var PART_HINT = {
+    '指感描述': '摸起来什么样', '體象': '摸起来什么样', '體狀詩': '讲脉的样子',
+    '相類詩': '和哪些脉像、怎么分', '體狀相類詩': '脉的样子，和谁像', '體狀主病詩': '脉的样子和古人说的病证',
+    '主病詩': '古人说的病证', '主病原注': '古人说的病证', '主病': '古人说的病证'
+  };
+  var STATUS = { '已校': '三个版本一致', '待核': '版本有出入' };
+
   function statusBadge(st) {
-    return h('span', { class: 'badge ' + (st === '待核' ? 'warn' : 'ok'), text: st });
+    return h('span', { class: 'badge ' + (st === '待核' ? 'warn' : 'ok'), text: STATUS[st] || st });
   }
 
   function diffList(block) {
     if (!block.diffs || !block.diffs.length) return null;
     var real = block.diffs.filter(function (d) { return d.kind !== '用字'; }).length;
     var usage = block.diffs.length - real;
-    var summary = '有 ' + [real ? real + ' 处异文' : '', usage ? usage + ' 处用字差异' : '']
+    var summary = '各版本有 ' + [real ? real + ' 处字不同' : '', usage ? usage + ' 处写法不同' : '']
       .filter(Boolean).join('、') + '，点开看。';
     return h('details', { class: 'diffs' }, [
       h('summary', { text: summary }),
       h('ul', {}, block.diffs.map(function (d) {
         return h('li', { class: d.kind === '用字' ? 'muted' : '' }, [
-          h('span', { class: 'kind', text: d.kind === '用字' ? '用字' : d.kind === '缺' ? '缺' : '异文' }),
+          h('span', { class: 'kind', text: d.kind === '用字' ? '写法不同' : d.kind === '缺' ? '缺' : '字不同' }),
           ' ' + d.text
         ]);
       }))
@@ -33,15 +41,23 @@
 
   function textSection(title, block, extraNote) {
     if (!block) return null;
-    var body = block.text
-      ? h('p', { class: 'classic', lang: 'zh-Hant', text: block.text })
-      : h('p', { class: 'muted', text: '底本此处无文字。' });
-    var risky = title.indexOf('主病') >= 0 || RISKY.test(block.text + (block.note || ''));
+    var key = title.replace(/（.*）/, '');
+    var disease = key.indexOf('主病') >= 0 && key !== '體狀主病詩';
+    var risky = key.indexOf('主病') >= 0 || RISKY.test(block.text + (block.note || ''));
+    var orig = block.text
+      ? [h('p', { class: 'classic', lang: 'zh-Hant', text: block.text }),
+        block.note ? h('p', { class: 'classic note', lang: 'zh-Hant', text: '原注：' + block.note }) : null]
+      : [h('p', { class: 'muted', text: '底本此处无文字。' })];
     return h('section', { class: 'orig' }, [
-      h('div', { class: 'orig-head' }, [h('h4', { text: title }), statusBadge(block.status)]),
+      h('div', { class: 'orig-head' }, [
+        h('h4', {}, [PART_HINT[key] || key, h('span', { class: 'ptitle', text: key })]),
+        statusBadge(block.status)]),
       risky ? h('p', { class: 'risk-hint small', text: HINT }) : null,
-      body,
-      block.note ? h('p', { class: 'classic note', lang: 'zh-Hant', text: '原注：' + block.note }) : null,
+      block.plain ? h('p', { class: 'plainline' }, [h('span', { class: 'plabel', text: '白话' }), block.plain]) : null,
+      disease ? h('p', { class: 'small muted', text: '这一段不译成白话，免得被当成诊断。' }) : null,
+      disease ? h('details', { class: 'fold' }, [h('summary', { text: '点开看原文' })].concat(orig))
+        : h('div', { class: block.plain ? 'origbox' : '' },
+          [block.plain ? h('span', { class: 'plabel muted', text: '原文' }) : null].concat(orig)),
       extraNote ? h('p', { class: 'small muted', text: extraNote }) : null,
       diffList(block)
     ]);
@@ -66,19 +82,19 @@
     running = App.anim.mount(animBox, p);
 
     root.appendChild(h('section', { class: 'plain' }, [
-      h('h4', { text: '指下感觉（白话）' }),
+      h('h4', { text: '一句话' }),
       h('p', { text: p.plain }),
-      h('p', { class: 'small muted', text: '这句是据下方原文的白话转述，以原文为准。' })
+      h('p', { class: 'small muted', text: '下面每段先给白话，再给原文；白话是本工具的转述，以原文为准。' })
     ]));
 
-    var feelTitle = p.name === '疾' ? '體象（原文）' : '指感描述（原文）';
+    var feelTitle = p.name === '疾' ? '體象' : '指感描述';
     root.appendChild(textSection(feelTitle, p.feel));
     p.poems.forEach(function (x) { root.appendChild(textSection(x.title, x)); });
-    if (p.zhubing) root.appendChild(textSection(p.poems.length ? '主病原注' : '主病（原文）', p.zhubing));
+    if (p.zhubing) root.appendChild(textSection(p.poems.length ? '主病原注' : '主病', p.zhubing));
 
     if (p.similarQuotes.length) {
       root.appendChild(h('section', { class: 'similar', id: 'similar' }, [
-        h('h4', { text: '相似脉与原文辨别句' }),
+        h('h4', { text: '容易混的脉，原书怎么分' }),
         h('ul', { class: 'simlist' }, p.similarQuotes.map(function (x) {
           var q = App.db.byName[x.name], src = App.db.byName[x.src];
           return h('li', {}, [
@@ -88,7 +104,7 @@
             h('a', { class: 'cmp-link small', href: '#/compare/' + p.id + '/' + q.id, text: '对比图' })
           ]);
         })),
-        h('p', { class: 'small muted', text: '相似脉只列原书相类诗里点到的，辨别句照录原文。' })
+        h('p', { class: 'small muted', text: '只列原书相类诗里点到的脉，引号里是原句，白话见上面的相类诗。' })
       ]));
     } else {
       root.appendChild(h('p', { class: 'small muted', text: '原书此脉没有相类诗，不列相似脉。' }));
@@ -98,9 +114,9 @@
     root.appendChild(h('section', { class: 'source small' }, [
       h('h4', { text: '出处' }),
       h('p', { text: p.source }),
-      h('p', { class: 'muted', text: '底本：' + srcInfo.base }),
-      h('p', { class: 'muted', text: '校本：' + srcInfo.check.join('；') }),
-      h('p', { class: 'muted', text: '校对口径：' + App.db.meta.rule }),
+      h('p', { class: 'muted', text: '本页用的版本：' + srcInfo.base }),
+      h('p', { class: 'muted', text: '对照的版本：' + srcInfo.check.join('；') }),
+      h('p', { class: 'muted', text: '怎么对照：' + App.db.meta.rule }),
       p.notes.length ? h('ul', { class: 'muted' }, p.notes.map(function (n) { return h('li', { text: n }); })) : null
     ]));
   }

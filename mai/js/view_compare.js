@@ -8,8 +8,8 @@
     'stop-irregular': '时有一止，止无定数', 'stop-regular': '止有定数，停得久' };
 
   function zhiText(a) {
-    if (a.zhiNote) return '按一息 ' + a.zhi + ' 至画（原文只说“迟”）';
-    return a.zhi ? '一息 ' + a.zhi + ' 至' : '原文未写，按一息 4 至画';
+    if (a.zhiNote) return '按 ' + a.zhi + ' 下画（原文只说“慢”）';
+    return a.zhi ? a.zhi + ' 下' : '原文没写，按 4 下画';
   }
 
   function picker(id, cur) {
@@ -27,13 +27,15 @@
       App.figure.figure(p),
       App.anim.lengthBar(a.length),
       h('dl', { class: 'cmp-params small' }, [
-        h('dt', { text: '至数' }), h('dd', { text: zhiText(a) }),
-        h('dt', { text: '节律' }), h('dd', { text: RHYTHM[a.rhythm] || a.rhythm }),
-        h('dt', { text: '画法依据' }), h('dd', { class: 'classic', lang: 'zh-Hant',
+        h('dt', { text: '一呼一吸跳几下' }), h('dd', { text: zhiText(a) }),
+        h('dt', { text: '跳得匀不匀' }), h('dd', { text: RHYTHM[a.rhythm] || a.rhythm }),
+        h('dt', { text: '按原文哪几句画' }), h('dd', { class: 'classic', lang: 'zh-Hant',
           text: a.basis.map(function (b) { return '「' + b + '」'; }).join('') })
       ]),
-      h('div', { class: 'orig-head' }, [h('h4', { text: '指感描述' }), App.ui.statusBadge(p.feel.status)]),
-      h('p', { class: 'classic', lang: 'zh-Hant', text: p.feel.text })
+      h('div', { class: 'orig-head' }, [h('h4', { text: '摸起来什么样' }), App.ui.statusBadge(p.feel.status)]),
+      h('p', { class: 'plainline' }, [h('span', { class: 'plabel', text: '白话' }), p.feel.plain]),
+      h('div', { class: 'origbox' }, [h('span', { class: 'plabel muted', text: '原文' }),
+        h('p', { class: 'classic', lang: 'zh-Hant', text: p.feel.text })])
     ]);
   }
 
@@ -86,7 +88,7 @@
     root.appendChild(h('div', { class: 'anim-tag', text: '示意，非实测脉图' }));
     root.appendChild(card(pa));
     root.appendChild(card(pb));
-    root.appendChild(h('p', { class: 'small muted', text: '示意图按原文字句画，一息按约 4 秒，摸到的感觉以老师当面指点为准。' }));
+    root.appendChild(h('p', { class: 'small muted', text: '示意图按原文字句画，一呼一吸按约 4 秒；真正的手感要老师当面带。' }));
   }
 
   App.views.compare = { render: render };

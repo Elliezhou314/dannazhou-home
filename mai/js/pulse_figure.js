@@ -52,7 +52,7 @@
         svg.appendChild(el('line', { x1: x, x2: x, y1: 0, y2: y + 4, class: 'tick' }));
         if (b < BREATHS) {
           svg.appendChild(el('text', { x: x + plotW / BREATHS / 2, y: y + 14, class: 'lbl mid' },
-            '一息（约 4 秒）'));
+            '一呼一吸（约 4 秒）'));
         }
       }
     }

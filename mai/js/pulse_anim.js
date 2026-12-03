@@ -167,10 +167,10 @@
       canvas,
       lengthBar(a.length),
       h('figcaption', { class: 'small muted' }, [
-        '依据原文：' + a.basis.map(function (b) { return '「' + b + '」'; }).join(''),
+        '按原文这几句画：' + a.basis.map(function (b) { return '「' + b + '」'; }).join(''),
         h('br'),
-        a.zhiNote ? a.zhiNote + '一息按约 4 秒画。'
-          : a.zhi ? '按一息约 4 秒、一息 ' + a.zhi + ' 至画。' : '原文未写至数，按一息约 4 秒、一息 4 至画。',
+        a.zhiNote ? a.zhiNote + '一呼一吸按约 4 秒画。'
+          : a.zhi ? '按一呼一吸约 4 秒、跳 ' + a.zhi + ' 下画。' : '原文没写跳几下，按一呼一吸约 4 秒、跳 4 下画。',
         a.note ? h('br') : null,
         a.note ? h('span', { class: 'anim-note', lang: 'zh-Hant', text: a.note }) : null
       ])
